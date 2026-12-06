@@ -1,0 +1,29 @@
+# Render Blueprint: one Docker web service + a managed Redis-compatible Key Value.
+# MongoDB comes from MongoDB Atlas (free M0 cluster); paste its URI when prompted.
+services:
+  - type: web
+    name: pulsepoll
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: MONGO_DB
+        value: pulsepoll
+      - key: JWT_SECRET
+        generateValue: true
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: pulsepoll-redis
+          property: connectionString
+
+  - type: keyvalue
+    name: pulsepoll-redis
+    plan: free
+    # Never evict tallies; if memory ran out we'd rather fail loudly.
+    maxmemoryPolicy: noeviction
+    ipAllowList: [] # reachable only from services in this Render account
