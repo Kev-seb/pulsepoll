@@ -4,6 +4,8 @@ Create a poll, share the link (or QR code), and watch votes land on everyone's s
 
 **Live demo:** _add your deployed URL here_
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Kev-seb/pulsepoll)
+
 ```
 Create poll  →  Share link / QR  →  Audience votes  →  Results update live for everyone
 ```
