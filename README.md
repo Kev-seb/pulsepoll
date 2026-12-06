@@ -2,7 +2,9 @@
 
 Create a poll, share the link (or QR code), and watch votes land on everyone's screen the instant they're cast. No refresh needed.
 
-**Live demo:** _add your deployed URL here_
+**Live demo:** https://pulsepoll-6t5y.onrender.com
+
+> Hosted on Render's free tier: if nobody has used it for 15 minutes, the first load takes ~30–60s while it wakes up.
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Kev-seb/pulsepoll)
 
