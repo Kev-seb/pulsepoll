@@ -5,6 +5,7 @@ services:
     name: pulsepoll
     runtime: docker
     plan: free
+    region: singapore # same AWS region as the Atlas cluster (ap-southeast-1)
     healthCheckPath: /api/health
     envVars:
       - key: APP_ENV
@@ -24,6 +25,7 @@ services:
   - type: keyvalue
     name: pulsepoll-redis
     plan: free
+    region: singapore # must match the web service to use the private network
     # Never evict tallies; if memory ran out we'd rather fail loudly.
     maxmemoryPolicy: noeviction
     ipAllowList: [] # reachable only from services in this Render account
